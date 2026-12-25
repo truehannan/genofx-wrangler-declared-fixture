@@ -14,6 +14,11 @@ export default {
       const token = await env.API_TOKEN.get();
       return Response.json({ secret_set: token !== null });
     }
+    if (url.pathname === "/files") {
+      await env.FILES.put("hello.txt", "bucket works");
+      const o = await env.FILES.get("hello.txt");
+      return Response.json({ value: o ? await o.text() : null });
+    }
     return Response.json({ name: "wr-fixture" });
   },
 };

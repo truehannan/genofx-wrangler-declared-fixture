@@ -15,3 +15,7 @@ id = ""
 binding = "API_TOKEN"
 secret_name = "WR_API_TOKEN"
 store_id = "account"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "wr-fx-files"
