@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT NOT NULL);
+INSERT INTO notes (body) VALUES ('created by the migration');

@@ -1,0 +1,17 @@
+name = "wr-fixture"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wr-fx-notes"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "CACHE"
+id = ""
+
+[[secrets_store_secrets]]
+binding = "API_TOKEN"
+secret_name = "WR_API_TOKEN"
+store_id = "account"
