@@ -2,6 +2,8 @@
 export default {
   async fetch(request: Request, env: any): Promise<Response> {
     const url = new URL(request.url);
+    // behind a Pages site the same routes answer under /api (the site proxies /api/* to this function)
+    if (url.pathname.startsWith("/api/")) url.pathname = url.pathname.slice(4);
     if (url.pathname === "/notes") {
       const r = await env.DB.prepare("SELECT id, body FROM notes ORDER BY id").all();
       return Response.json({ notes: r.results });
